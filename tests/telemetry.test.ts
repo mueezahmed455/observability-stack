@@ -129,6 +129,9 @@ describe('logger: structured JSON and nested secret redaction', () => {
       SECRET: 'sec1',
       Authorization: 'Bearer abc',
       apiKey: 'key1',
+      cookie: 'sid=abc',
+      'set-cookie': 'sid=abc; HttpOnly',
+      private_key: '-----BEGIN PRIVATE KEY-----',
       nested: {
         clientSecret: 'sec2',
         'x-api-key': 'key2',
@@ -147,6 +150,9 @@ describe('logger: structured JSON and nested secret redaction', () => {
     assert.equal(parsed.SECRET, '[REDACTED]');
     assert.equal(parsed.Authorization, '[REDACTED]');
     assert.equal(parsed.apiKey, '[REDACTED]');
+    assert.equal(parsed.cookie, '[REDACTED]');
+    assert.equal(parsed['set-cookie'], '[REDACTED]');
+    assert.equal(parsed.private_key, '[REDACTED]');
     assert.equal(parsed.nested.clientSecret, '[REDACTED]');
     assert.equal(parsed.nested['x-api-key'], '[REDACTED]');
     assert.equal(parsed.nested.access_token, '[REDACTED]');

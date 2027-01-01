@@ -17,7 +17,7 @@ const LEVEL_RANK: Record<LogLevel, number> = {
   error: 50,
 };
 
-const SECRET_KEY_RE = /(?:password|token|secret|authorization|api[_-]?key)/i;
+const SECRET_KEY_RE = /(?:password|token|secret|authorization|api[_-]?key|set-cookie|cookie|private[_-]?key)/i;
 const REDACTED = '[REDACTED]';
 
 export function redactValue(value: unknown, seen: WeakSet<object> = new WeakSet()): unknown {
